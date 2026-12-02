@@ -1,0 +1,32 @@
+/*! Text Metrics v1.1.0 | (c) Waykitech | MIT License */
+.text-metrics {
+    --tm-muted: var(--ut-component-text-muted-color, #6b6b6b);
+    --tm-warning: var(--ut-palette-warning, var(--a-palette-warning, #b26a00));
+    --tm-danger: var(--ut-palette-danger, var(--a-palette-danger, #cb1100));
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 12px;
+    margin-top: 4px;
+    font-size: 12px;
+    line-height: 1.4;
+    color: var(--tm-muted);
+}
+
+.text-metrics:empty {
+    display: none;
+}
+
+.text-metrics__item {
+    transition: color .2s ease;
+}
+
+.text-metrics--warning .text-metrics__characters {
+    color: var(--tm-warning);
+    font-weight: 600;
+}
+
+.text-metrics--limit .text-metrics__characters,
+.text-metrics--over .text-metrics__characters {
+    color: var(--tm-danger);
+    font-weight: 600;
+}

@@ -1,0 +1,57 @@
+plugin textMetrics (
+    name: Text Metrics
+    staticId: TEXT_METRICS
+    type: dynamicAction
+    component {
+        standardAttributes: [
+            forItem
+            affectedElementRequired
+        ]
+    }
+    source {
+        plsqlCode:
+            ```plsql
+            PROCEDURE render (
+                p_dynamic_action IN apex_plugin.t_dynamic_action,
+                p_plugin         IN apex_plugin.t_plugin,
+                p_param          IN apex_plugin.t_dynamic_action_render_param,
+                p_result         IN OUT NOCOPY apex_plugin.t_dynamic_action_render_result
+            )
+            IS
+            BEGIN
+                p_result.function_name := 'textMetrics.init';
+                p_result.function_param.open_object;
+                p_result.function_param.put('showCharacters', p_dynamic_action.attributes.get_boolean('show-characters'));
+                p_result.function_param.put('showWords', p_dynamic_action.attributes.get_boolean('show-words'));
+                p_result.function_param.put('showLines', p_dynamic_action.attributes.get_boolean('show-lines'));
+                p_result.function_param.put('showBytes', p_dynamic_action.attributes.get_boolean('show-bytes'));
+                p_result.function_param.put('maxCharacters', p_dynamic_action.attributes.get_number('max-characters', 0));
+                p_result.function_param.put('warningThreshold', p_dynamic_action.attributes.get_number('warning-threshold', 80));
+                p_result.function_param.put('enforceLimit', p_dynamic_action.attributes.get_boolean('enforce-limit'));
+                p_result.function_param.close_object;
+            END render;
+            ```
+    }
+    callbacks {
+        renderProcedureName: render
+    }
+    advanced {
+        category: miscellaneous
+    }
+    css {
+        fileUrls: #PLUGIN_FILES#text-metrics.css
+    }
+    javaScript {
+        fileUrls: #PLUGIN_FILES#text-metrics.js
+    }
+    information {
+        version: 1.1.0
+        aboutUrl: https://github.com/Waykitech/Text-Metrics
+        helpText:
+            ```
+            Live counter below a Text Field or Textarea item: characters, words, lines and UTF-8 bytes, with an optional maximum that is highlighted when the warning threshold or the maximum is reached. Add it as an action of a Page Load Dynamic Action with Affected Elements set to the items to measure. The counter follows typing, pasting and values set with apex.item().setValue(). The custom event "text-metrics-status-change" fires on the item on initialization and whenever the status changes, with this.data = {status, characters, words, lines, bytes, maxCharacters}; status is none, ok, warning, limit or over.
+
+            Created and maintained by Waykitech. Released under the MIT License. Source code, documentation and issues: https://github.com/Waykitech/Text-Metrics. Contact: info@waykitech.com.
+            ```
+    }
+)
